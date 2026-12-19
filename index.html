@@ -152,6 +152,27 @@ function stopSharing() {
     "Location sharing stopped.";
 }
 </script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+  import { getDatabase } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 
+  const firebaseConfig = {
+    apiKey: "AIzaSyAfXE_vtnY6aJV9AlVPeLPaJdfLyCeozEM",
+    authDomain: "location-share-813c5.firebaseapp.com",
+    databaseURL: "https://location-share-813c5-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "location-share-813c5",
+    storageBucket: "location-share-813c5.firebasestorage.app",
+    messagingSenderId: "270143770879",
+    appId: "1:270143770879:web:af7ed53b5d6ad02d59bcca",
+    measurementId: "G-XHL0M8QHC3"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+  const db = getDatabase(app);
+
+  console.log("Firebase connected successfully!");
+</script>
 </body>
 </html>
