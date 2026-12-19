@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Location Share</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #eef2ff;
+  color: #222;
+}
+
+.container {
+  max-width: 420px;
+  margin: 50px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 5px 20px #0002;
+}
+
+h1 {
+  color: #2457d6;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 9px;
+  background: #2457d6;
+  color: white;
+  font-size: 16px;
+}
+
+.stop {
+  background: #d93636;
+}
+
+#result {
+  margin-top: 20px;
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: #2457d6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📍 Location Share</h1>
+
+<p>
+Share your location with someone you trust.
+Your permission is required.
+</p>
+
+<button onclick="getLocation()">
+Share My Location
+</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+function getLocation() {
+
+  const result = document.getElementById("result");
+
+  if (!navigator.geolocation) {
+    result.innerText = "Location is not supported.";
+    return;
+  }
+
+  result.innerText = "Requesting permission...";
+
+  navigator.geolocation.getCurrentPosition(
+
+    function(position) {
+
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+
+      const mapURL =
+        "https://www.google.com/maps?q=" +
+        lat + "," + lon;
+
+      result.innerHTML = `
+        <h3>Location received!</h3>
+        <p>Latitude: ${lat}</p>
+        <p>Longitude: ${lon}</p>
+
+        <p>
+          <a href="${mapURL}" target="_blank">
+            View on Google Maps
+          </a>
+        </p>
+
+        <button onclick="shareLocation('${mapURL}')">
+          Share Location
+        </button>
+
+        <button class="stop" onclick="stopSharing()">
+          Stop Sharing
+        </button>
+      `;
+    },
+
+    function(error) {
+      result.innerText =
+        "Location unavailable. Please check permission and GPS.";
+    },
+
+    {
+      enableHighAccuracy: true,
+      timeout: 15000
+    }
+  );
+}
+
+function shareLocation(url) {
+
+  if (navigator.share) {
+    navigator.share({
+      title: "My Location",
+      text: "I choose to share my location.",
+      url: url
+    });
+  } else {
+    result.innerHTML +=
+      "<p>Please open Google Maps to share your location.</p>";
+  }
+}
+
+function stopSharing() {
+  document.getElementById("result").innerHTML =
+    "Location sharing stopped.";
+}
+</script>
+
+</body>
+</html>
